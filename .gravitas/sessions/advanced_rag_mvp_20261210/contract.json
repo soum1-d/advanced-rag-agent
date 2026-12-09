@@ -1,0 +1,28 @@
+{
+  "mode": "plan",
+  "objective": "Design and plan a production-ready advanced RAG AI agent inspired by Tech With Tim (FastAPI + Inngest + Docker Qdrant + multi-provider AI + Streamlit) with core security/reliability fixes and high-ROI retrieval/UX upgrades.",
+  "acceptance_criteria": [
+    "AC-1: uv run --python 3.12 pytest -m 'unit or integration' --cov=src/rag_agent --cov-fail-under=80 passes offline without OPENAI_API_KEY or Docker daemon",
+    "AC-2: ruff check ., ruff format --check ., and pyright pass with zero warnings/errors",
+    "AC-3: Path traversal, magic-byte spoofing, >50 MB uploads, and invalid top_k are rejected",
+    "AC-4: Re-ingesting a modified document performs generation-atomic Qdrant swap with zero orphan chunks or mid-swap visibility gaps",
+    "AC-5: Hybrid RRF Prefetch queries place filter= on every Prefetch leg and apply min_score strictly to calibrated reranker or dense cosine scores",
+    "AC-6: FastAPI /api/v1/chat streams SSE metadata/delta/citations/done, verifies citations against retrieved chunks, and abstains below threshold",
+    "AC-7: Streamlit AppTest passes without rerun re-ingestion loops, asyncio.run collisions, or post-delete upload lockout",
+    "AC-8: compose.yaml validates cleanly and @pytest.mark.docker parity suite covers live Docker Qdrant + Inngest E2E"
+  ],
+  "non_goals": [
+    "Automated RAGAS golden-dataset evaluation suite (deferred to Track 2)",
+    "Corrective / Self-RAG retry loop and parent-child retrieval (deferred to Track 2)",
+    "Corpus-versioned Semantic Cache (deferred to Track 2)",
+    "Multi-tenant JWT/RBAC and OpenTelemetry OTLP exporter (deferred to Track 2)",
+    "Local QdrantClient(path=...) disk mode (user selected Docker Qdrant only)"
+  ],
+  "risk": "high",
+  "budget": "deep",
+  "allowed_write_scope": [
+    "conductor/",
+    ".gravitas/"
+  ],
+  "verification": "impact"
+}

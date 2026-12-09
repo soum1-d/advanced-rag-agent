@@ -1,0 +1,12 @@
+{
+  "planning": "deep",
+  "context_depth": "dependency",
+  "verification_depth": "impact",
+  "delegation": "conditional",
+  "reason_codes": [
+    "greenfield-architecture",
+    "security-boundaries",
+    "multi-service-orchestration",
+    "sdk-api-drift"
+  ]
+}
