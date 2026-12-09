@@ -1,5 +1,5 @@
 {
-  "mode": "plan",
+  "mode": "implement",
   "objective": "Design and plan a production-ready advanced RAG AI agent inspired by Tech With Tim (FastAPI + Inngest + Docker Qdrant + multi-provider AI + Streamlit) with core security/reliability fixes and high-ROI retrieval/UX upgrades.",
   "acceptance_criteria": [
     "AC-1: uv run --python 3.12 pytest -m 'unit or integration' --cov=src/rag_agent --cov-fail-under=80 passes offline without OPENAI_API_KEY or Docker daemon",
@@ -21,6 +21,14 @@
   "risk": "high",
   "budget": "deep",
   "allowed_write_scope": [
+    "pyproject.toml",
+    ".python-version",
+    ".gitignore",
+    ".env.example",
+    "compose.yaml",
+    "Dockerfile",
+    "src/rag_agent/",
+    "tests/",
     "conductor/",
     ".gravitas/"
   ],
