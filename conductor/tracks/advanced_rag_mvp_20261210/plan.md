@@ -23,17 +23,17 @@
 
 ---
 
-## Phase 0: Toolchain Lock, Package Skeleton & Docker Compose Foundation
+## Phase 0: Toolchain Lock, Package Skeleton & Docker Compose Foundation [checkpoint: e94c135]
 
-- [ ] Task: Initialize Python 3.12 `uv` project, strict tooling config, and directory layout
-  - [ ] Write initial smoke test `tests/unit/test_package_imports.py` asserting clean import of `rag_agent` submodules with `OPENAI_API_KEY` unset and Qdrant offline (Red: fails before package exists).
-  - [ ] Create `.python-version` (`3.12`), `.gitignore`, `.env.example`, and `pyproject.toml` (`requires-python = ">=3.12,<3.14"`, separated runtime vs `[dependency-groups] dev`, `pytest` markers `unit`, `integration`, `docker`, `live`, `ruff`, `pyright`).
-  - [ ] Create modular package skeleton under `src/rag_agent/` (`__init__.py`, `config.py`, `schemas.py`, `storage/`, `providers/`, `parsing/`, `retrieval/`, `workflows/`, `api/`, `ui/`) with zero import-time side effects, then run `uv sync --group dev` and verify `tests/unit/test_package_imports.py`, `ruff`, and `pyright` pass (Green + Refactor).
-- [ ] Task: Create Docker Compose stack and runtime configuration
-  - [ ] Write unit tests `tests/unit/test_config.py` validating `Settings` defaults, production `INNGEST_SIGNING_KEY` fail-closed validation, and collection naming `docs_<provider>_<model>_<dim>` (Red).
-  - [ ] Implement `src/rag_agent/config.py` (`pydantic-settings`) and `compose.yaml` (`qdrant`, `inngest`, `api`, `ui`, optional `ollama` profile with shared `./uploads` and `./artifacts` volumes) + `Dockerfile` (Green).
-  - [ ] Validate `docker compose config` (if Docker installed; otherwise verify YAML schema statically via test) and re-run offline checks (Refactor).
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Initialize Python 3.12 `uv` project, strict tooling config, and directory layout (`0b6628a`)
+  - [x] Write initial smoke test `tests/unit/test_package_imports.py` asserting clean import of `rag_agent` submodules with `OPENAI_API_KEY` unset and Qdrant offline (Red: fails before package exists).
+  - [x] Create `.python-version` (`3.12`), `.gitignore`, `.env.example`, and `pyproject.toml` (`requires-python = ">=3.12,<3.14"`, separated runtime vs `[dependency-groups] dev`, `pytest` markers `unit`, `integration`, `docker`, `live`, `ruff`, `pyright`).
+  - [x] Create modular package skeleton under `src/rag_agent/` (`__init__.py`, `config.py`, `schemas.py`, `storage/`, `providers/`, `parsing/`, `retrieval/`, `workflows/`, `api/`, `ui/`) with zero import-time side effects, then run `uv sync --group dev` and verify `tests/unit/test_package_imports.py`, `ruff`, and `pyright` pass (Green + Refactor).
+- [x] Task: Create Docker Compose stack and runtime configuration (`e94c135`)
+  - [x] Write unit tests `tests/unit/test_config.py` validating `Settings` defaults, production `INNGEST_SIGNING_KEY` fail-closed validation, and collection naming `docs_<provider>_<model>_<dim>` (Red).
+  - [x] Implement `src/rag_agent/config.py` (`pydantic-settings`) and `compose.yaml` (`qdrant`, `inngest`, `api`, `ui`, optional `ollama` profile with shared `./uploads` and `./artifacts` volumes) + `Dockerfile` (Green).
+  - [x] Validate `docker compose config` (if Docker installed; otherwise verify YAML schema statically via test) and re-run offline checks (Refactor).
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ---
 
