@@ -2,28 +2,22 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from pathlib import Path
-from typing import Any
 
 import inngest.fast_api
 from fastapi import FastAPI
 
+from rag_agent.api.routes.chat import router as chat_router
+from rag_agent.api.routes.documents import router as documents_router
 from rag_agent.config import Settings
+from rag_agent.parsing.registry import parse_file_in_process
 from rag_agent.providers.factory import build_embedding_provider, build_llm_provider
+from rag_agent.retrieval.reranker import FastEmbedReranker
+from rag_agent.retrieval.retriever import HybridRetriever
+from rag_agent.retrieval.sparse import SparseBM25Encoder
 from rag_agent.storage.artifact_store import ArtifactStore
 from rag_agent.storage.qdrant_store import QdrantStore
 from rag_agent.workflows.client import create_inngest_client
 from rag_agent.workflows.ingest import build_inngest_functions
-
-
-def _default_parse_stub(_: Path) -> list[dict[str, Any]]:
-    """Fallback parser placeholder until Phase 3 multi-format parser is wired."""
-    return []
-
-
-def _default_sparse_stub(texts: Any) -> list[tuple[list[int], list[float]]]:
-    """Fallback sparse encoder placeholder until Phase 3 fastembed is wired."""
-    return [([0], [1.0]) for _ in texts]
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -38,6 +32,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     embedding_provider = build_embedding_provider(cfg)
     llm_provider = build_llm_provider(cfg)
+    sparse_encoder = SparseBM25Encoder()
+    reranker = FastEmbedReranker()
+    retriever = HybridRetriever(
+        qdrant_store=qdrant_store,
+        embedding_provider=embedding_provider,
+        sparse_fn=sparse_encoder.encode,
+        reranker=reranker,
+        min_score=cfg.min_rerank_score,
+    )
     inngest_client = create_inngest_client(cfg)
 
     @asynccontextmanager
@@ -47,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.qdrant_store = qdrant_store
         app.state.embedding_provider = embedding_provider
         app.state.llm_provider = llm_provider
+        app.state.retriever = retriever
         app.state.inngest_client = inngest_client
         yield
         qdrant_store.close()
@@ -57,14 +61,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def health() -> dict[str, str]:
         return {"status": "ok", "env": cfg.app_env}
 
+    app.include_router(documents_router)
+    app.include_router(chat_router)
+
     functions = build_inngest_functions(
         inngest_client=inngest_client,
         uploads_dir=cfg.uploads_dir,
         artifact_store=artifact_store,
         qdrant_store=qdrant_store,
         embedding_provider=embedding_provider,
-        parse_fn=_default_parse_stub,
-        sparse_fn=_default_sparse_stub,
+        parse_fn=parse_file_in_process,
+        sparse_fn=sparse_encoder.encode,
     )
     inngest.fast_api.serve(app, inngest_client, functions)
     return app
