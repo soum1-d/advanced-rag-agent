@@ -9,6 +9,7 @@ from fastapi.responses import StreamingResponse
 from rag_agent.chat.citations import verify_citations
 from rag_agent.chat.condenser import condense_query
 from rag_agent.chat.prompting import build_grounded_messages
+from rag_agent.providers.router import RoutedLLMProvider, classify_query_complexity
 from rag_agent.schemas import ChatRequest
 
 router = APIRouter(prefix="/api/v1/chat", tags=["chat"])
@@ -29,10 +30,28 @@ async def chat_stream(request: Request, body: ChatRequest) -> StreamingResponse:
         chunks = await retriever.retrieve(
             standalone, top_k=body.top_k, doc_ids=body.doc_ids
         )
+        decision = classify_query_complexity(
+            question=standalone,
+            history=body.history,
+            chunks=chunks,
+            doc_ids=body.doc_ids,
+        )
+        target = (
+            llm.provider_for_tier(decision.tier)
+            if isinstance(llm, RoutedLLMProvider)
+            else llm
+        )
+        routing_info = {
+            "tier": decision.tier,
+            "reason": decision.reason,
+            "provider": str(getattr(target, "provider_name", "unknown")),
+            "model": str(getattr(target, "model", "unknown")),
+        }
         yield _sse_event(
             "metadata",
             {
                 "standalone_query": standalone,
+                "routing": routing_info,
                 "chunks": [c.model_dump() for c in chunks],
             },
         )
@@ -49,7 +68,12 @@ async def chat_stream(request: Request, body: ChatRequest) -> StreamingResponse:
 
         messages = build_grounded_messages(standalone, chunks)
         full_parts: list[str] = []
-        async for delta in llm.stream(messages):
+        stream_iter = (
+            llm.stream(messages, tier=decision.tier)
+            if isinstance(llm, RoutedLLMProvider)
+            else llm.stream(messages)
+        )
+        async for delta in stream_iter:
             full_parts.append(delta)
             yield _sse_event("delta", {"text": delta})
 

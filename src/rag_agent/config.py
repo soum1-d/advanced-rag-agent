@@ -25,11 +25,17 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://127.0.0.1:6333"
     qdrant_api_key: str = ""
 
-    ai_provider: Literal["openai", "gemini", "ollama"] = "openai"
+    ai_provider: Literal["openai", "gemini", "ollama", "router"] = "openai"
     embedding_provider: Literal["openai", "gemini", "ollama"] = "openai"
     embedding_model: str = "text-embedding-3-large"
     embedding_dim: int = Field(default=3072, ge=1)
     llm_model: str = "gpt-4o-mini"
+
+    easy_provider: Literal["ollama", "openai", "gemini"] = "ollama"
+    easy_model: str = "llama3.2"
+    complex_provider: Literal["gemini", "openai", "ollama"] = "gemini"
+    complex_model: str = "gemini-2.5-flash"
+    routing_context_chars_threshold: int = Field(default=4000, ge=200)
 
     openai_api_key: str = ""
     gemini_api_key: str = ""

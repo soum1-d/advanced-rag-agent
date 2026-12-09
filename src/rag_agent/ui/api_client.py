@@ -58,6 +58,7 @@ class RagApiClient:
         }
         answer_parts: list[str] = []
         citations: list[dict[str, Any]] = []
+        routing: dict[str, Any] = {}
         abstained = False
         current_event = ""
 
@@ -71,7 +72,9 @@ class RagApiClient:
                     current_event = line[7:].strip()
                 elif line.startswith("data: "):
                     data = json.loads(line[6:])
-                    if current_event == "delta":
+                    if current_event == "metadata":
+                        routing = dict(data.get("routing", {}))
+                    elif current_event == "delta":
                         answer_parts.append(str(data.get("text", "")))
                     elif current_event == "citations":
                         citations = list(data.get("citations", []))
@@ -80,5 +83,6 @@ class RagApiClient:
         return {
             "answer": "".join(answer_parts),
             "citations": citations,
+            "routing": routing,
             "abstained": abstained,
         }

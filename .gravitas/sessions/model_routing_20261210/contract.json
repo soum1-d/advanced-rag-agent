@@ -1,0 +1,21 @@
+{
+  "mode": "implement",
+  "objective": "Add dynamic per-query LLM routing (easy queries to Ollama, complex queries to Gemini) with automatic fallback and SSE/UI telemetry.",
+  "acceptance_criteria": [
+    "AC-1: Simple single-turn factual queries and condensation route to Ollama",
+    "AC-2: Analytical/comparative/multi-hop/multi-doc/deep-history queries route to Gemini",
+    "AC-3: Connection/timeout failure on Ollama automatically falls back to Gemini",
+    "AC-4: /api/v1/chat metadata SSE event and RagApiClient surface routing tier/provider/model",
+    "AC-5: pytest -m 'unit or integration' --cov-fail-under=80, ruff, and pyright pass cleanly"
+  ],
+  "risk": "medium",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    "src/rag_agent/",
+    "tests/",
+    "conductor/",
+    ".gravitas/",
+    ".env.example"
+  ],
+  "verification": "impact"
+}

@@ -64,6 +64,11 @@ with chat_tab:
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+            if routing := msg.get("routing"):
+                st.caption(
+                    f"Routed: {routing.get('provider')} / {routing.get('model')} "
+                    f"({routing.get('tier')}: {routing.get('reason')})"
+                )
             for cit in msg.get("citations", []):
                 page = f"p.{cit['page_number']}" if cit.get("page_number") else ""
                 with st.expander(f"Source: {cit['source']} {page}".strip()):
@@ -89,6 +94,7 @@ with chat_tab:
                     "role": "assistant",
                     "content": reply["answer"],
                     "citations": reply["citations"],
+                    "routing": reply.get("routing", {}),
                 }
             )
         except httpx.HTTPError as exc:
