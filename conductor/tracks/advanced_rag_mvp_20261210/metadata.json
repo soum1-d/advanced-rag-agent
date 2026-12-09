@@ -1,0 +1,15 @@
+{
+  "track_id": "advanced_rag_mvp_20261210",
+  "type": "mvp",
+  "status": "new",
+  "title": "Build Production-Ready Advanced RAG AI Agent (MVP + High-ROI Upgrades)",
+  "created_at": "2026-12-10T00:44:27+05:30",
+  "updated_at": "2026-12-10T00:44:27+05:30",
+  "gravitas_tier": 2,
+  "selected_options": {
+    "upgrade_scope": "Core Fixes + High-ROI Advanced RAG",
+    "qdrant_runtime": "Docker Qdrant only",
+    "ai_providers": "Multi-Provider Abstraction (OpenAI default, Gemini & Ollama)",
+    "conductor_mode": "Autogenerate for review"
+  }
+}
