@@ -21,9 +21,23 @@ class OpenAIEmbeddingProvider:
         api_key: str,
         model: str = "text-embedding-3-large",
         timeout: float = 30.0,
+        base_url: str | None = None,
     ) -> None:
         self.model = model
-        self._client = AsyncOpenAI(api_key=api_key or None, timeout=timeout)
+        self._api_key = api_key
+        self._timeout = timeout
+        self._base_url = base_url
+        self._client_instance: AsyncOpenAI | None = None
+
+    @property
+    def _client(self) -> AsyncOpenAI:
+        if self._client_instance is None:
+            self._client_instance = AsyncOpenAI(
+                api_key=self._api_key or None,
+                timeout=self._timeout,
+                base_url=self._base_url,
+            )
+        return self._client_instance
 
     async def embed(self, texts: Sequence[str]) -> list[list[float]]:
         """Embed texts in token-budgeted batches."""
@@ -61,9 +75,23 @@ class OpenAILLMProvider:
         api_key: str,
         model: str = "gpt-4o-mini",
         timeout: float = 60.0,
+        base_url: str | None = None,
     ) -> None:
         self.model = model
-        self._client = AsyncOpenAI(api_key=api_key or None, timeout=timeout)
+        self._api_key = api_key
+        self._timeout = timeout
+        self._base_url = base_url
+        self._client_instance: AsyncOpenAI | None = None
+
+    @property
+    def _client(self) -> AsyncOpenAI:
+        if self._client_instance is None:
+            self._client_instance = AsyncOpenAI(
+                api_key=self._api_key or None,
+                timeout=self._timeout,
+                base_url=self._base_url,
+            )
+        return self._client_instance
 
     async def complete(
         self,
