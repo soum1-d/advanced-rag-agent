@@ -1,5 +1,6 @@
 """Cross-encoder reranker protocol and lazy fastembed implementation."""
 
+import math
 from collections.abc import Sequence
 from typing import Any, Protocol
 
@@ -45,7 +46,12 @@ class FastEmbedReranker:
         model = self._get_model()
         scores = list(model.rerank(query, [c.text for c in chunks]))
         scored = [
-            chunk.model_copy(update={"score": float(score)})
+            chunk.model_copy(
+                update={
+                    "score": 1.0
+                    / (1.0 + math.exp(-max(-60.0, min(60.0, float(score)))))
+                }
+            )
             for chunk, score in zip(chunks, scores, strict=True)
         ]
         scored.sort(key=lambda c: c.score, reverse=True)

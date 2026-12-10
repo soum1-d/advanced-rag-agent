@@ -19,6 +19,8 @@ def test_settings_defaults_and_collection_naming(
     assert settings.app_env == "development"
     assert settings.qdrant_url == "http://127.0.0.1:6333"
     assert settings.ai_provider == "router"
+    assert settings.llm_model == "gemini-3.5-flash-lite"
+    assert settings.complex_model == "gemini-3.5-flash-lite"
     assert settings.embedding_provider == "gemini"
     assert settings.embedding_model == "gemini-embedding-001"
     assert settings.embedding_dim == 768

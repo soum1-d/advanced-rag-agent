@@ -27,5 +27,8 @@ async def condense_query(
             "content": f"History:\n{recent}\n\nFollow-up: {question}",
         },
     ]
-    rewritten = await llm.complete(messages, temperature=0.0, max_tokens=128)
-    return rewritten or question
+    try:
+        rewritten = await llm.complete(messages, temperature=0.0, max_tokens=128)
+        return rewritten or question
+    except Exception:
+        return question

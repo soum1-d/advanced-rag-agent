@@ -77,3 +77,14 @@ def test_documents_upload_list_delete_and_chat_sse(tmp_path) -> None:
         assert "event: metadata" in resp2.text
         assert "event: delta" in resp2.text
         assert "event: citations" in resp2.text
+
+        # Chat SSE emits structured error event instead of dropping chunked stream
+        async def _broken_stream(*_args, **_kwargs):
+            raise RuntimeError("upstream Gemini 404")
+            yield ""
+
+        app.state.llm_provider.stream = _broken_stream
+        resp_err = client.post("/api/v1/chat", json={"question": "Boom?"})
+        assert resp_err.status_code == 200
+        assert "event: error" in resp_err.text
+        assert "upstream Gemini 404" in resp_err.text

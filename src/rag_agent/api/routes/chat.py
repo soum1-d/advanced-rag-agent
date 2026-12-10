@@ -73,9 +73,14 @@ async def chat_stream(request: Request, body: ChatRequest) -> StreamingResponse:
             if isinstance(llm, RoutedLLMProvider)
             else llm.stream(messages)
         )
-        async for delta in stream_iter:
-            full_parts.append(delta)
-            yield _sse_event("delta", {"text": delta})
+        try:
+            async for delta in stream_iter:
+                full_parts.append(delta)
+                yield _sse_event("delta", {"text": delta})
+        except Exception as exc:
+            yield _sse_event("error", {"detail": str(exc)})
+            yield _sse_event("done", {"abstained": False, "error": True})
+            return
 
         full_answer = "".join(full_parts)
         cleaned, verified = verify_citations(full_answer, chunks)

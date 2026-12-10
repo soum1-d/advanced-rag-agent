@@ -29,12 +29,12 @@ class Settings(BaseSettings):
     embedding_provider: Literal["gemini", "ollama"] = "gemini"
     embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = Field(default=768, ge=1)
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = "gemini-3.5-flash-lite"
 
     easy_provider: Literal["ollama", "gemini"] = "ollama"
     easy_model: str = "llama3.2"
     complex_provider: Literal["gemini", "ollama"] = "gemini"
-    complex_model: str = "gemini-2.5-flash"
+    complex_model: str = "gemini-3.5-flash-lite"
     routing_context_chars_threshold: int = Field(default=4000, ge=200)
 
     gemini_api_key: str = ""

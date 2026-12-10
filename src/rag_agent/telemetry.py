@@ -5,8 +5,8 @@ from typing import Any
 import structlog
 
 MODEL_COST_PER_1K: dict[str, tuple[float, float]] = {
-    "gemini-2.5-flash": (0.00015, 0.00060),
-    "gemini-2.5-pro": (0.00125, 0.01000),
+    "gemini-3.5-flash-lite": (0.00015, 0.00060),
+    "gemini-3.5-flash": (0.00030, 0.00250),
     "llama3.2": (0.0, 0.0),
 }
 
@@ -28,7 +28,7 @@ def emit_stage_metrics(
     *,
     request_id: str,
     event_id: str = "",
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-3.5-flash-lite",
     parse_ms: float = 0.0,
     embed_ms: float = 0.0,
     retrieve_ms: float = 0.0,

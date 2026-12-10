@@ -97,5 +97,5 @@ with chat_tab:
                     "routing": reply.get("routing", {}),
                 }
             )
-        except httpx.HTTPError as exc:
+        except (httpx.HTTPError, RuntimeError) as exc:
             st.error(f"Chat request failed: {exc}")

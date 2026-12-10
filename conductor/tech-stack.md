@@ -18,7 +18,7 @@
 - **Collection Namespacing:** Collections namespaced by embedding provider/model/dimension (e.g., `docs_<provider>_<model>_<dim>`) with payload indexes on `doc_id`, `source`, `doc_hash`, and `generation_id`.
 
 ## AI Providers (Gemini + Local Ollama Only)
-- **Cloud Provider (Complex & Default Embeddings):** Google Gemini via native `google-genai` SDK (`gemini-embedding-001` embeddings, `gemini-2.5-flash` chat).
+- **Cloud Provider (Complex & Default Embeddings):** Google Gemini via native `google-genai` SDK (`gemini-embedding-001` embeddings, `gemini-3.5-flash-lite` chat).
 - **Local Provider (Easy Tier & Optional Local Embeddings):** Local Ollama via `httpx.AsyncClient` (`llama3.2` easy chat, optional `nomic-embed-text` embeddings) at `http://127.0.0.1:11434`.
 - **Dynamic Routing:** `RoutedLLMProvider` (`AI_PROVIDER=router`) routes simple queries to Ollama and complex queries to Gemini with automatic fallback.
 

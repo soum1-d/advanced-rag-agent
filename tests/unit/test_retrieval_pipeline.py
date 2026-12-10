@@ -50,3 +50,26 @@ async def test_hybrid_retriever_overretrieves_reranks_and_thresholds() -> None:
     assert len(results) == 1
     assert results[0].chunk_id == "c2"
     assert results[0].score == pytest.approx(0.82)
+
+
+@pytest.mark.unit
+def test_fastembed_reranker_normalizes_raw_logits_with_sigmoid() -> None:
+    """FastEmbedReranker must map raw logits into calibrated [0, 1] scores."""
+    from rag_agent.retrieval.reranker import FastEmbedReranker
+
+    rr = FastEmbedReranker()
+    mock_model = MagicMock()
+    mock_model.rerank.return_value = [1.2, -2.0]
+    rr._model = mock_model
+
+    chunks = [
+        RetrievedChunk(
+            chunk_id="c1", doc_id="d1", source="a.pdf", text="good", score=0.0
+        ),
+        RetrievedChunk(
+            chunk_id="c2", doc_id="d1", source="a.pdf", text="bad", score=0.0
+        ),
+    ]
+    out = rr.rerank("query", chunks, top_k=2)
+    assert 0.7 < out[0].score < 0.85
+    assert 0.05 < out[1].score < 0.2

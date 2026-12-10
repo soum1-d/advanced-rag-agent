@@ -79,6 +79,10 @@ class RagApiClient:
                     elif current_event == "citations":
                         citations = list(data.get("citations", []))
                         abstained = bool(data.get("abstained", False))
+                    elif current_event == "error":
+                        raise RuntimeError(
+                            str(data.get("detail", "Chat stream failed."))
+                        )
 
         return {
             "answer": "".join(answer_parts),
