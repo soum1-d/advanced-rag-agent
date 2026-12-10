@@ -1,0 +1,14 @@
+{
+  "track_id": "remove_openai_gemini_ollama_20261210",
+  "type": "refactor",
+  "status": "new",
+  "title": "Remove OpenAI Completely — Gemini + Local Ollama Only & CodeRabbit Setup",
+  "created_at": "2026-12-10T14:22:15+05:30",
+  "updated_at": "2026-12-10T14:22:15+05:30",
+  "selected_options": {
+    "embedding_provider": "gemini (gemini-embedding-001)",
+    "easy_ollama_model": "llama3.2",
+    "config_updates": "Remove openai package + update tech-stack.md, .env.example, and add .coderabbit.yaml",
+    "mode": "Create spec.md & plan.md for review before implementing"
+  }
+}

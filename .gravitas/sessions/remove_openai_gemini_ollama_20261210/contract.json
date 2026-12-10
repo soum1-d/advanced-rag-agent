@@ -1,0 +1,18 @@
+{
+  "mode": "plan",
+  "objective": "Remove OpenAI completely and standardize on native Gemini (google-genai) + local Ollama (httpx) with CodeRabbit repo configuration.",
+  "acceptance_criteria": [
+    "AC-1: Zero openai dependencies or references in pyproject.toml, src/, tests/, and .env.example",
+    "AC-2: Settings defaults to router (ollama/llama3.2 easy -> gemini/gemini-2.5-flash complex) and gemini-embedding-001",
+    "AC-3: Native GeminiEmbeddingProvider, GeminiLLMProvider, OllamaEmbeddingProvider, and OllamaLLMProvider pass unit tests",
+    "AC-4: .coderabbit.yaml added and valid",
+    "AC-5: pytest -m 'unit or integration' --cov-fail-under=80, ruff, pyright, and docker compose config pass"
+  ],
+  "risk": "medium",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    "conductor/",
+    ".gravitas/"
+  ],
+  "verification": "impact"
+}
