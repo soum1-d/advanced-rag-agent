@@ -6,7 +6,6 @@ build-backend = "hatchling.build"
 name = "rag-agent"
 version = "0.1.0"
 description = "Production-ready Advanced RAG AI Agent with FastAPI, Inngest, Docker Qdrant, Multi-Provider AI, and Streamlit"
-readme = "conductor/product.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "fastapi>=0.115.0",
