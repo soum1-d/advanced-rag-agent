@@ -17,9 +17,10 @@
 - **Hybrid Search & Reranking:** Named `dense` (cosine) + `sparse` (`Modifier.IDF` via `fastembed` `Qdrant/bm25` or SPLADE) vectors merged with dual `Prefetch(filter=...)` legs and `FusionQuery(fusion=Fusion.RRF)`, followed by a pluggable cross-encoder `Reranker` (`fastembed` / API reranker) with calibrated score thresholding.
 - **Collection Namespacing:** Collections namespaced by embedding provider/model/dimension (e.g., `docs_<provider>_<model>_<dim>`) with payload indexes on `doc_id`, `source`, `doc_hash`, and `generation_id`.
 
-## AI Providers (Multi-Provider Abstraction)
-- **Default Cloud Provider:** OpenAI (`text-embedding-3-large` / `3072` dim, `gpt-4o-mini` chat) via `openai` async client with token-budget batching (`tiktoken`).
-- **Additional Providers:** Google Gemini (`google-genai`) and local Ollama (`httpx` / OpenAI-compatible `http://localhost:11434` or `ollama` service in Compose) behind clean `EmbeddingProvider` and `LLMProvider` protocols.
+## AI Providers (Gemini + Local Ollama Only)
+- **Cloud Provider (Complex & Default Embeddings):** Google Gemini via native `google-genai` SDK (`gemini-embedding-001` embeddings, `gemini-2.5-flash` chat).
+- **Local Provider (Easy Tier & Optional Local Embeddings):** Local Ollama via `httpx.AsyncClient` (`llama3.2` easy chat, optional `nomic-embed-text` embeddings) at `http://127.0.0.1:11434`.
+- **Dynamic Routing:** `RoutedLLMProvider` (`AI_PROVIDER=router`) routes simple queries to Ollama and complex queries to Gemini with automatic fallback.
 
 ## Frontend, Observability & Quality
 - **UI:** `Streamlit` (`st.chat_message`, document filter selector, expandable page-citation badges, Document Management tab) communicating strictly via `httpx.Client` to FastAPI REST/SSE endpoints.

@@ -15,12 +15,15 @@ def test_settings_defaults_and_collection_naming(
 
     monkeypatch.delenv("APP_ENV", raising=False)
     monkeypatch.delenv("INNGEST_SIGNING_KEY", raising=False)
-    settings = Settings()
+    settings = Settings(_env_file=None)  # type: ignore[call-arg]
     assert settings.app_env == "development"
     assert settings.qdrant_url == "http://127.0.0.1:6333"
-    assert settings.embedding_provider == "openai"
-    assert settings.embedding_dim == 3072
-    assert settings.collection_name == "docs_openai_text_embedding_3_large_3072"
+    assert settings.ai_provider == "router"
+    assert settings.embedding_provider == "gemini"
+    assert settings.embedding_model == "gemini-embedding-001"
+    assert settings.embedding_dim == 768
+    assert settings.collection_name == "docs_gemini_gemini_embedding_001_768"
+    assert not hasattr(settings, "openai_api_key")
 
 
 @pytest.mark.unit
@@ -29,7 +32,7 @@ def test_production_requires_inngest_signing_key() -> None:
     from rag_agent.config import Settings
 
     with pytest.raises(ValueError, match="INNGEST_SIGNING_KEY"):
-        Settings(app_env="production", inngest_signing_key="")
+        Settings(_env_file=None, app_env="production", inngest_signing_key="")  # type: ignore[call-arg]
 
 
 @pytest.mark.unit
