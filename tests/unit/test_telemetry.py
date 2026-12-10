@@ -11,7 +11,7 @@ def test_emit_stage_metrics_computes_cost_and_excludes_secrets() -> None:
     payload = emit_stage_metrics(
         request_id="req-123",
         event_id="evt-456",
-        model="gpt-4o-mini",
+        model="gemini-2.5-flash",
         parse_ms=12.345,
         embed_ms=45.6,
         retrieve_ms=18.2,

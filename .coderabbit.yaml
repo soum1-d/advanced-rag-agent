@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!qdrant_storage/**"
+    - "!uploads/**"
+    - "!artifacts/**"
+    - "!.venv/**"
+    - "!uv.lock"
+  path_instructions:
+    - path: "src/rag_agent/**/*.py"
+      instructions: >
+        Enforce Python 3.12 typing (pyright clean), ruff formatting, zero
+        import-time network/model side effects, and zero OpenAI dependencies
+        (Gemini via google-genai and Ollama via httpx only).
+    - path: "src/rag_agent/storage/qdrant_store.py"
+      instructions: >
+        Verify query_points() is used (never removed search()), filters are
+        attached inside every Prefetch leg for RRF, and generations swap atomically.
+    - path: "tests/**/*.py"
+      instructions: >
+        Ensure offline unit/integration tests remain decoupled from live API keys
+        and Docker daemons, maintaining >=80% coverage.
+chat:
+  auto_reply: true

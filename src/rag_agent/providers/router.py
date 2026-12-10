@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 import httpx
-from openai import APIConnectionError
 
 from rag_agent.providers.base import LLMProvider
 from rag_agent.schemas import ChatMessage, RetrievedChunk
@@ -95,7 +94,6 @@ class RoutedLLMProvider:
             TimeoutError,
             OSError,
             httpx.HTTPError,
-            APIConnectionError,
         ):
             if tier == "easy" and self.fallback_on_error:
                 return await self.complex_provider.complete(
@@ -125,7 +123,6 @@ class RoutedLLMProvider:
             TimeoutError,
             OSError,
             httpx.HTTPError,
-            APIConnectionError,
         ):
             if tier == "easy" and self.fallback_on_error and not yielded:
                 async for delta in self.complex_provider.stream(
