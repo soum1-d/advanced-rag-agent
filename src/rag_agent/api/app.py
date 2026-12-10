@@ -75,3 +75,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     inngest.fast_api.serve(app, inngest_client, functions)
     return app
+
+
+app = create_app()
